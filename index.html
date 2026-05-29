@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DVHR Blockchain Demo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <h1>DVHR</h1>
+      <p>Decentralized Vehicle History Registry</p>
+    </div>
+    <button class="wallet-btn" onclick="connectWallet()">
+      Connect Wallet
+    </button>
+  </header>
+
+  <section class="hero">
+    <h2>
+      Transparent Vehicle History on
+      <span>Blockchain</span>
+    </h2>
+    <p>
+      DVHR records vehicle registration, maintenance,
+      inspections, accident history, write-offs,
+      and ownership transfers using smart contracts.
+    </p>
+    <div id="walletStatus">Wallet not connected</div>
+  </section>
+
+  <main class="container">
+
+    <!-- 1. Register Vehicle -->
+    <div class="card">
+      <h3>1. Register Vehicle</h3>
+      <input id="vin"   placeholder="VIN Number">
+      <input id="make"  placeholder="Make (e.g. Toyota)">
+      <input id="model" placeholder="Model (e.g. Camry)">
+      <button class="action" onclick="registerVehicle()">
+        Register Vehicle
+      </button>
+    </div>
+
+    <!-- 2. Authorise Stakeholder -->
+    <div class="card">
+      <h3>2. Authorise Stakeholder</h3>
+      <input id="stakeholderAddress" placeholder="Wallet Address (0x...)">
+      <select id="role" onchange="updateCredentialField()">
+        <option value="OEM">OEM (Vehicle Manufacturer)</option>
+        <option value="Mechanic">Mechanic</option>
+        <option value="Inspector">Roadworthy Inspector</option>
+      </select>
+      <!-- Credential field shown only for Mechanic and Inspector -->
+      <div id="credentialWrapper" style="display:none">
+        <input id="credential" placeholder="ABN or License Number">
+      </div>
+      <button class="action" onclick="authoriseStakeholder()">
+        Authorise
+      </button>
+    </div>
+
+    <!-- 3. Log Maintenance -->
+    <div class="card">
+      <h3>3. Log Maintenance</h3>
+      <input id="serviceVin"     placeholder="VIN Number">
+      <input id="serviceDetails" placeholder="Service Details (e.g. Oil change, Brakes)">
+      <input id="odometer"       placeholder="Odometer Reading (km)" type="number">
+      <button class="action" onclick="logMaintenance()">
+        Submit Maintenance
+      </button>
+    </div>
+
+    <!-- 4. Log Roadworthy Inspection -->
+    <div class="card">
+      <h3>4. Log Roadworthy Inspection</h3>
+      <input id="inspectionVin" placeholder="VIN Number">
+      <select id="inspectionResult">
+        <option value="true">Pass</option>
+        <option value="false">Fail</option>
+      </select>
+      <input id="inspectionNotes" placeholder="Failure reasons (if applicable)">
+      <button class="action" onclick="logInspection()">
+        Submit Inspection
+      </button>
+    </div>
+
+    <!-- 5. Report Incident / Write-Off -->
+    <div class="card">
+      <h3>5. Report Incident / Write-Off</h3>
+      <input id="incidentVin"     placeholder="VIN Number">
+      <input id="incidentDetails" placeholder="Damage or write-off description">
+      <select id="incidentType" onchange="updateIncidentType()">
+        <option value="Accident">Accident Report</option>
+        <option value="Write-Off">Write-Off Determination</option>
+      </select>
+      <!-- Write-off category shown only when Write-Off is selected -->
+      <div id="writeOffCategoryWrapper" style="display:none">
+        <select id="writeOffCategory">
+          <option>Statutory Write-Off</option>
+          <option>Repairable Write-Off</option>
+        </select>
+      </div>
+      <button class="action" onclick="reportIncident()">
+        Report
+      </button>
+    </div>
+
+    <!-- 6. Search Vehicle History -->
+    <div class="card">
+      <h3>6. Search Vehicle History</h3>
+      <input id="searchVin" placeholder="VIN Number">
+      <button class="action" onclick="searchVehicle()">
+        Search
+      </button>
+    </div>
+
+    <!-- Output Panel -->
+    <div class="output" id="output">
+      Connect your MetaMask wallet and paste deployed contract addresses into app.js to begin.
+    </div>
+
+  </main>
+
+  <footer>
+    DVHR Blockchain Demo &nbsp;|&nbsp; IFB452 Blockchain Technology
+  </footer>
+
+  <!-- ethers.js v5 via jsDelivr (reliable CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

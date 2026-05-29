@@ -1,0 +1,245 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+
+  background:
+    linear-gradient(rgba(8, 18, 36, 0.92),
+    rgba(8, 18, 36, 0.92)),
+    linear-gradient(90deg,
+    rgba(255,255,255,0.05) 1px,
+    transparent 1px),
+    linear-gradient(rgba(255,255,255,0.05) 1px,
+    transparent 1px);
+
+  background-size: cover, 40px 40px, 40px 40px;
+  color: white;
+}
+
+header {
+  background: rgba(36, 48, 72, 0.95);
+
+  padding: 22px 48px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.logo h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+.logo p {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: #e5e7eb;
+  font-weight: 500;
+}
+
+.wallet-btn {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero {
+  max-width: 1100px;
+
+  margin: 60px auto 40px;
+
+  padding: 65px 45px;
+
+  text-align: center;
+
+  background: rgba(47, 60, 88, 0.78);
+
+  border: 1px solid rgba(255,255,255,0.12);
+
+  border-radius: 26px;
+
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+.hero h2 {
+  margin: 0;
+  font-size: 48px;
+  line-height: 1.2;
+  color: #dbeafe;
+}
+
+.hero h2 span {
+  color: #93c5fd;
+}
+
+.hero p {
+  max-width: 760px;
+
+  margin: 25px auto;
+
+  color: #d8e2f3;
+
+  font-size: 18px;
+
+  line-height: 1.7;
+
+  font-weight: 500;
+}
+
+#walletStatus {
+  color: #60a5fa;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.container {
+  width: 87%;
+
+  margin: 0 auto 70px;
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 24px;
+}
+
+.card {
+  background: linear-gradient(
+    135deg,
+    rgba(43, 52, 75, 0.96),
+    rgba(40, 60, 95, 0.9)
+  );
+
+  border: 1px solid rgba(255,255,255,0.12);
+
+  border-radius: 24px;
+
+  padding: 28px;
+
+  box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+}
+
+.card h3 {
+  margin-top: 0;
+  font-size: 24px;
+  margin-bottom: 26px;
+}
+
+input,
+select {
+  width: 100%;
+
+  padding: 16px;
+
+  margin-bottom: 20px;
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(255,255,255,0.13);
+
+  background: rgba(255,255,255,0.09);
+
+  color: white;
+
+  font-size: 15px;
+
+  box-sizing: border-box;
+}
+
+input::placeholder {
+  color: #cbd5e1;
+}
+
+button.action {
+  width: 100%;
+
+  padding: 16px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+
+  color: white;
+
+  font-weight: 700;
+
+  font-size: 15px;
+
+  cursor: pointer;
+}
+
+.output {
+  grid-column: span 3;
+
+  background: rgba(47, 60, 88, 0.85);
+
+  border-radius: 22px;
+
+  padding: 25px;
+
+  border: 1px solid rgba(255,255,255,0.12);
+
+  min-height: 100px;
+
+  color: #dbeafe;
+
+  white-space: pre-wrap;
+}
+
+footer {
+  background: rgba(36, 48, 72, 0.95);
+
+  text-align: center;
+
+  padding: 25px;
+
+  color: #cbd5e1;
+
+  font-weight: 600;
+
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Wrapper divs for conditionally shown fields (credential, write-off category) */
+#credentialWrapper,
+#writeOffCategoryWrapper {
+  margin-bottom: 0;
+}
+
+#credentialWrapper input,
+#writeOffCategoryWrapper select {
+  margin-top: 0;
+}
+
+/* Output panel — monospace font makes the history report align cleanly */
+.output {
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1000px) {
+
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .output {
+    grid-column: span 1;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+  }
+
+}
